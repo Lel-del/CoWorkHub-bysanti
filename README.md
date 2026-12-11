@@ -86,3 +86,18 @@ La versión actual de openapi.json es un borrador basado en la guía y los contr
 ## Estado de verificación
 
 Código fuente implementado, pero no se ha validado el funcionamiento de la aplicación completa. La compilación Maven está bloqueada antes de resolver dependencias por la conexión restringida a Maven Central. Se verificó la sintaxis de Java y JavaScript, los datos iniciales y las reglas Java aisladas. No se han generado evidencias de funcionamiento ficticias.
+
+### Ejecución automatizada alternativa a Postman
+
+Con Node.js 22+ y la aplicación en ejecución, desde la raíz del repositorio:
+
+    node scripts/acceptance.mjs
+
+El script usa la API HTTP real, crea datos de prueba y verifica los 14 casos, incluido el envío concurrente. Termina con código de salida distinto de cero si falla algún escenario. Usar solo una base de desarrollo dedicada.
+
+Por seguridad, la prueba que inicializa el contexto Spring está deshabilitada por defecto y usa exclusivamente la base coworkhub_test. Crear esa base y su usuario de pruebas, y después ejecutar en PowerShell:
+
+    $env:RUN_MYSQL_TESTS='true'
+    mvn test
+
+La prueba de contexto usa TEST_DB_USERNAME y TEST_DB_PASSWORD si se definen. El esquema de pruebas se recrea y elimina durante la prueba. Las pruebas unitarias se ejecutan con mvn test sin activar la prueba de contexto.

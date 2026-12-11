@@ -24,3 +24,10 @@
 7. Publicar el repositorio GitHub cuando el usuario indique el destino.
 
 No se declara ningún escenario HTTP aprobado todavía.
+
+## Revisión adicional
+
+- Ejecutor independiente de los 14 escenarios: scripts/acceptance.mjs; sintaxis validada con Node.
+- Intento de ejecución HTTP: falló en la conexión inicial (servicio no iniciado), 0 escenarios ejecutados. No se considera un resultado de aceptación.
+- El arranque limpio de la prueba de contexto ahora requiere RUN_MYSQL_TESTS=true y usa una base coworkhub_test separada.
+- La creación de reservas usa READ_COMMITTED junto con bloqueos pesimistas. Debe confirmarse con la prueba concurrente sobre MySQL.

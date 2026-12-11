@@ -7,6 +7,7 @@ import com.coworkhub.presentation.dto.CatalogDtos.RoomOutput;
 import com.coworkhub.presentation.dto.MemberDtos.Consumption;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
 import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
@@ -44,7 +45,7 @@ public class BookingServiceImpl implements BookingService {
             .reduce(BigDecimal.ZERO,BigDecimal::add);
         b.setServicesCost(cost); b.setTotalCost(b.getRoomCost().add(cost));
     }
-    @Override @Transactional
+    @Override @Transactional(isolation = Isolation.READ_COMMITTED)
     public BookingOutput create(BookingInput input) {
         var m=members.lockById(input.memberId()).orElseThrow(()->BusinessException.missing("Miembro"));
         var room=rooms.lockById(input.roomId()).orElseThrow(()->BusinessException.missing("Sala"));
