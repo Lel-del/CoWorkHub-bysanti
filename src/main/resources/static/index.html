@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoWorkHub</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div><strong>CoWorkHub</strong><span>Gestión de espacios</span></div><div id="account"></div></header>
+<main>
+<section id="login" class="panel login">
+<h1>Inicia sesión</h1><p>Administra tus espacios y reservas.</p>
+<form id="login-form"><label>Usuario<input name="username" required autocomplete="username"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><button>Entrar</button></form>
+</section>
+<section id="app" hidden>
+<nav id="nav"></nav><section class="panel"><h1 id="title"></h1><div id="filters"></div><div id="actions"></div><div id="editor"></div><div id="results"></div></section>
+</section>
+<div id="message" role="status" aria-live="polite"></div>
+</main>
+<footer><a href="/doc/swagger-ui.html" target="_blank" rel="noopener">Documentación API</a></footer>
+</body>
+</html>
