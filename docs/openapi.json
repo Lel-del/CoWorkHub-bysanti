@@ -1,0 +1,5340 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CoWorkHub API",
+    "version": "1.0",
+    "description": "Borrador construido a partir del código y la guía; reemplazar por exportación real de /v3/api-docs una vez ejecutado Spring Boot."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "paths": {
+    "/api/sedes": {
+      "get": {
+        "tags": [
+          "Sedes"
+        ],
+        "summary": "Listar",
+        "description": "Acceso: Autenticado",
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LocationOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Sedes"
+        ],
+        "summary": "Crear",
+        "description": "Acceso: ADMIN",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sedes/{id}": {
+      "get": {
+        "tags": [
+          "Sedes"
+        ],
+        "summary": "Consultar",
+        "description": "Acceso: Autenticado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Sedes"
+        ],
+        "summary": "Actualizar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Sedes"
+        ],
+        "summary": "Eliminar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito"
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/salas": {
+      "get": {
+        "tags": [
+          "Salas"
+        ],
+        "summary": "Listar",
+        "description": "Acceso: Autenticado",
+        "parameters": [
+          {
+            "name": "sedeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RoomOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Salas"
+        ],
+        "summary": "Crear",
+        "description": "Acceso: ADMIN",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/salas/{id}": {
+      "get": {
+        "tags": [
+          "Salas"
+        ],
+        "summary": "Consultar",
+        "description": "Acceso: Autenticado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Salas"
+        ],
+        "summary": "Actualizar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoomInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoomOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Salas"
+        ],
+        "summary": "Eliminar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito"
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/equipamientos": {
+      "get": {
+        "tags": [
+          "Equipamiento"
+        ],
+        "summary": "Listar",
+        "description": "Acceso: Autenticado",
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EquipmentOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Equipamiento"
+        ],
+        "summary": "Crear",
+        "description": "Acceso: ADMIN",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipmentInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipmentOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/equipamientos/{id}": {
+      "get": {
+        "tags": [
+          "Equipamiento"
+        ],
+        "summary": "Consultar",
+        "description": "Acceso: Autenticado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipmentOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Equipamiento"
+        ],
+        "summary": "Actualizar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipmentInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EquipmentOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Equipamiento"
+        ],
+        "summary": "Eliminar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito"
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/servicios-adicionales": {
+      "get": {
+        "tags": [
+          "Servicios adicionales"
+        ],
+        "summary": "Listar",
+        "description": "Acceso: Autenticado",
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdditionalServiceOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Servicios adicionales"
+        ],
+        "summary": "Crear",
+        "description": "Acceso: ADMIN",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdditionalServiceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdditionalServiceOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/servicios-adicionales/{id}": {
+      "get": {
+        "tags": [
+          "Servicios adicionales"
+        ],
+        "summary": "Consultar",
+        "description": "Acceso: Autenticado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdditionalServiceOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Servicios adicionales"
+        ],
+        "summary": "Actualizar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdditionalServiceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdditionalServiceOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Servicios adicionales"
+        ],
+        "summary": "Eliminar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito"
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/planes": {
+      "get": {
+        "tags": [
+          "Planes"
+        ],
+        "summary": "Listar",
+        "description": "Acceso: Autenticado",
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MembershipPlanOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Planes"
+        ],
+        "summary": "Crear",
+        "description": "Acceso: ADMIN",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MembershipPlanInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipPlanOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/planes/{id}": {
+      "get": {
+        "tags": [
+          "Planes"
+        ],
+        "summary": "Consultar",
+        "description": "Acceso: Autenticado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipPlanOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Planes"
+        ],
+        "summary": "Actualizar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MembershipPlanInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipPlanOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Planes"
+        ],
+        "summary": "Eliminar",
+        "description": "Acceso: ADMIN",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito"
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/miembros": {
+      "get": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "Listar",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "parameters": [
+          {
+            "name": "nombre",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "estado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemberOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "Registrar",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMember"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/miembros/{id}": {
+      "get": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "Consultar",
+        "description": "Acceso: Empleados o miembro propietario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "Actualizar",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMember"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "Eliminar",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito"
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/miembros/{id}/suspender": {
+      "patch": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "suspender",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/miembros/{id}/activar": {
+      "patch": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "activar",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/miembros/{id}/consumo": {
+      "get": {
+        "tags": [
+          "Miembros"
+        ],
+        "summary": "Consumo mensual",
+        "description": "Acceso: Empleados o miembro propietario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "mes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Consumption"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/disponibilidad": {
+      "get": {
+        "tags": [
+          "Disponibilidad"
+        ],
+        "summary": "Salas libres",
+        "description": "Acceso: Autenticado",
+        "parameters": [
+          {
+            "name": "sedeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "fecha",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "horaInicio",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "horaFin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "capacidadMinima",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "equipamientoIds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RoomOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas": {
+      "post": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "Crear reserva",
+        "description": "Acceso: Empleados o miembro propietario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "Listar por filtro",
+        "description": "Acceso: Empleados o miembro propietario",
+        "parameters": [
+          {
+            "name": "miembroId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "salaId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "fecha",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "estado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookingOutput"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas/{id}": {
+      "get": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "Consultar",
+        "description": "Acceso: Empleados o miembro propietario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas/{id}/servicios": {
+      "post": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "Agregar servicio",
+        "description": "Acceso: Empleados o miembro propietario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas/{id}/servicios/{servicioId}": {
+      "delete": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "Quitar servicio",
+        "description": "Acceso: Empleados o miembro propietario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "servicioId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito"
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas/{id}/confirmar": {
+      "post": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "confirmar",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas/{id}/cancelar": {
+      "post": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "cancelar",
+        "description": "Acceso: Empleados o miembro propietario",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservas/{id}/completar": {
+      "post": {
+        "tags": [
+          "Reservas"
+        ],
+        "summary": "completar",
+        "description": "Acceso: ADMIN y RECEPTIONIST",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Iniciar sesión",
+        "description": "Acceso: Público",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/perfil": {
+      "get": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Perfil",
+        "description": "Acceso: Autenticado",
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actuator/health": {
+      "get": {
+        "tags": [
+          "Plataforma"
+        ],
+        "summary": "Salud",
+        "description": "Acceso: Público",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Éxito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Datos inválidos",
+                  "codigo": "400",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sin autenticación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autenticación",
+                  "codigo": "401",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sin autorización",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Sin autorización",
+                  "codigo": "403",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "No encontrado",
+                  "codigo": "404",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflicto de negocio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                },
+                "example": {
+                  "error": "Conflicto de negocio",
+                  "codigo": "RN-01",
+                  "timestamp": "2030-06-03T13:00:00Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "LocationInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "openingTime": {
+            "type": "string"
+          },
+          "closingTime": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "city",
+          "address",
+          "openingTime",
+          "closingTime"
+        ]
+      },
+      "RoomInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "MEETING_ROOM",
+              "PRIVATE_OFFICE",
+              "DESK"
+            ]
+          },
+          "capacity": {
+            "type": "integer"
+          },
+          "hourlyRate": {
+            "type": "number"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "locationId": {
+            "type": "integer"
+          },
+          "equipmentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "type",
+          "capacity",
+          "hourlyRate",
+          "active",
+          "locationId"
+        ]
+      },
+      "EquipmentInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "AdditionalServiceInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "unitPrice": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "unitPrice"
+        ]
+      },
+      "MembershipPlanInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "includedHoursPerMonth": {
+            "type": "number"
+          },
+          "overageDiscount": {
+            "type": "number"
+          },
+          "maxActiveBookings": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "includedHoursPerMonth",
+          "overageDiscount",
+          "maxActiveBookings"
+        ]
+      },
+      "CreateMember": {
+        "type": "object",
+        "properties": {
+          "documentNumber": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "planId": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        },
+        "required": [
+          "documentNumber",
+          "fullName",
+          "email",
+          "planId",
+          "username",
+          "password"
+        ]
+      },
+      "UpdateMember": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "planId": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "fullName",
+          "email",
+          "planId"
+        ]
+      },
+      "ServiceInput": {
+        "type": "object",
+        "properties": {
+          "serviceId": {
+            "type": "integer"
+          },
+          "quantity": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "serviceId",
+          "quantity"
+        ]
+      },
+      "BookingInput": {
+        "type": "object",
+        "properties": {
+          "roomId": {
+            "type": "integer"
+          },
+          "memberId": {
+            "type": "integer"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "attendees": {
+            "type": "integer"
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceInput"
+            }
+          }
+        },
+        "required": [
+          "roomId",
+          "memberId",
+          "startTime",
+          "endTime",
+          "attendees"
+        ]
+      },
+      "LoginInput": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "ErrorBody": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "error",
+          "codigo",
+          "timestamp"
+        ]
+      },
+      "LocationOutput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "openingTime": {
+            "type": "string"
+          },
+          "closingTime": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          }
+        }
+      },
+      "RoomOutput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "MEETING_ROOM",
+              "PRIVATE_OFFICE",
+              "DESK"
+            ]
+          },
+          "capacity": {
+            "type": "integer"
+          },
+          "hourlyRate": {
+            "type": "number"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "locationId": {
+            "type": "integer"
+          },
+          "equipmentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "id": {
+            "type": "integer"
+          }
+        }
+      },
+      "EquipmentOutput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          }
+        }
+      },
+      "AdditionalServiceOutput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "id": {
+            "type": "integer"
+          }
+        }
+      },
+      "MembershipPlanOutput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "includedHoursPerMonth": {
+            "type": "number"
+          },
+          "overageDiscount": {
+            "type": "number"
+          },
+          "maxActiveBookings": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "integer"
+          }
+        }
+      },
+      "MemberOutput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "documentNumber": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "planId": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string"
+          }
+        }
+      },
+      "ItemOutput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "serviceId": {
+            "type": "integer"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "appliedUnitPrice": {
+            "type": "number"
+          }
+        }
+      },
+      "BookingOutput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "roomId": {
+            "type": "integer"
+          },
+          "memberId": {
+            "type": "integer"
+          },
+          "startTime": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "attendees": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          },
+          "roomCost": {
+            "type": "number"
+          },
+          "servicesCost": {
+            "type": "number"
+          },
+          "totalCost": {
+            "type": "number"
+          },
+          "cancellationFee": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemOutput"
+            }
+          }
+        }
+      },
+      "Consumption": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string"
+          },
+          "includedHours": {
+            "type": "number"
+          },
+          "usedHours": {
+            "type": "number"
+          },
+          "remainingHours": {
+            "type": "number"
+          },
+          "excessHours": {
+            "type": "number"
+          }
+        }
+      },
+      "LoginOutput": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "integer"
+          }
+        }
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "usuario": {
+            "type": "string"
+          },
+          "rol": {
+            "type": "string"
+          },
+          "miembroId": {
+            "type": "integer"
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
