@@ -1,0 +1,813 @@
+{
+  "info": {
+    "name": "CoWorkHub - 14 escenarios de aceptación",
+    "description": "Ejecutar todos en orden sobre una base de pruebas. El escenario 1 crea fixtures. El escenario 13 usa dos solicitudes simultáneas. No se ha ejecutado aún.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "memberToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Sala libre con dos servicios",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "const admin=await ok(\"POST\",\"/auth/login\",{username:\"admin\",password:\"password\"},null);cv.set(\"adminToken\",admin.token);",
+              "const user=await ok(\"POST\",\"/auth/login\",{username:\"ana\",password:\"password\"},null);cv.set(\"memberToken\",user.token);",
+              "const suffix=Date.now();",
+              "const site=await ok(\"POST\",\"/api/sedes\",{name:\"Prueba \"+suffix,city:\"Cucuta\",address:\"Prueba\",openingTime:\"00:00:00\",closingTime:\"23:59:59\"});",
+              "const plan=await ok(\"POST\",\"/api/planes\",{name:\"Plan \"+suffix,includedHoursPerMonth:0,overageDiscount:0,maxActiveBookings:30});",
+              "for(let i=1;i<=5;i++){const room=await ok(\"POST\",\"/api/salas\",{name:\"Sala \"+i,type:\"MEETING_ROOM\",capacity:8,hourlyRate:100,active:true,locationId:site.id,equipmentIds:[]});cv.set(\"room\"+i,room.id);}",
+              "for(let i=1;i<=2;i++){const m=await ok(\"POST\",\"/api/miembros\",{documentNumber:\"T\"+suffix+i,fullName:\"Test \"+i,email:\"test\"+suffix+i+\"@example.test\",planId:plan.id,username:\"test\"+suffix+i,password:\"password\"});cv.set(\"member\"+i,m.id);}",
+              "const services=await ok(\"GET\",\"/api/servicios-adicionales\");cv.set(\"serviceA\",services[0].id);cv.set(\"serviceB\",services[1].id);",
+              "const start=new Date();start.setDate(start.getDate()+2);start.setHours(9,0,0,0);cv.set(\"start\",local(start));",
+              "storeBody(reservation(cv.get(\"room1\"),cv.get(\"member1\"),start,60,[{serviceId:services[0].id,quantity:1},{serviceId:services[1].id,quantity:1}]));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              "const r=pm.response.json();pm.expect(r.items.length).to.eql(2);pm.expect(Number(r.totalCost)).to.eql(Number(r.roomCost)+Number(r.servicesCost));cv.set(\"first\",r.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas",
+        "body": {
+          "mode": "raw",
+          "raw": "{{body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 · Solapamiento RN-01",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "storeBody(reservation(cv.get(\"room1\"),cv.get(\"member2\"),new Date(new Date(cv.get(\"start\")).getTime()+30*60000)));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));",
+              "pm.expect(pm.response.json().codigo).to.eql(\"RN-01\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas",
+        "body": {
+          "mode": "raw",
+          "raw": "{{body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 · Horarios contiguos",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "storeBody(reservation(cv.get(\"room1\"),cv.get(\"member2\"),new Date(new Date(cv.get(\"start\")).getTime()+3600000)));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas",
+        "body": {
+          "mode": "raw",
+          "raw": "{{body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 · Duración de 45 minutos",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "storeBody(reservation(cv.get(\"room2\"),cv.get(\"member1\"),new Date(cv.get(\"start\")),45));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));",
+              "pm.expect(pm.response.json().codigo).to.eql(\"RN-02\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas",
+        "body": {
+          "mode": "raw",
+          "raw": "{{body}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 · Cancelación anticipada 30 h",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "const start=future(30.1); const b=await ok(\"POST\",\"/api/reservas\",reservation(cv.get(\"room2\"),cv.get(\"member1\"),start,30));cv.set(\"target\",b.id);cv.set(\"roomCost\",b.roomCost);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.expect(Number(pm.response.json().cancellationFee)).to.eql(0);cv.set(\"cancelled\",pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas/{{target}}/cancelar"
+      },
+      "response": []
+    },
+    {
+      "name": "06 · Cancelación 5 h",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "const start=future(5.1); const b=await ok(\"POST\",\"/api/reservas\",reservation(cv.get(\"room3\"),cv.get(\"member1\"),start,30));cv.set(\"target\",b.id);cv.set(\"roomCost\",b.roomCost);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "pm.expect(Number(pm.response.json().cancellationFee)).to.eql(Number(cv.get(\"roomCost\"))/2);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas/{{target}}/cancelar"
+      },
+      "response": []
+    },
+    {
+      "name": "07 · Cancelación con menos de 2 h",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "const start=future(1.1); const b=await ok(\"POST\",\"/api/reservas\",reservation(cv.get(\"room4\"),cv.get(\"member1\"),start,30));cv.set(\"target\",b.id);cv.set(\"roomCost\",b.roomCost);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));",
+              "pm.expect(pm.response.json().codigo).to.eql(\"RN-08\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas/{{target}}/cancelar"
+      },
+      "response": []
+    },
+    {
+      "name": "08 · Confirmar cancelada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));",
+              "pm.expect(pm.response.json().codigo).to.eql(\"RN-09\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas/{{cancelled}}/confirmar"
+      },
+      "response": []
+    },
+    {
+      "name": "09 · Reserva de otro miembro",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 403\",()=>pm.response.to.have.status(403));",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{memberToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservas/{{first}}"
+      },
+      "response": []
+    },
+    {
+      "name": "10 · Sin token y token alterado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 401\",()=>pm.response.to.have.status(401));",
+              "const invalid=await send(\"GET\",\"/api/sedes\",undefined,\"altered-token\");pm.test(\"Token alterado: 401\",()=>pm.expect(invalid.code).to.eql(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/sedes"
+      },
+      "response": []
+    },
+    {
+      "name": "11 · Eliminar sala en uso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 409\",()=>pm.response.to.have.status(409));",
+              "pm.expect(pm.response.json().codigo).to.eql(\"RN-12\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/salas/{{room1}}"
+      },
+      "response": []
+    },
+    {
+      "name": "12 · Sede sin nombre",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/sedes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"city\":\"Cucuta\",\"address\":\"Prueba\",\"openingTime\":\"08:00:00\",\"closingTime\":\"18:00:00\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13 · Concurrencia real",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const start=new Date(cv.get(\"start\"));const pair=await Promise.all([send(\"POST\",\"/api/reservas\",reservation(cv.get(\"room5\"),cv.get(\"member1\"),start)),send(\"POST\",\"/api/reservas\",reservation(cv.get(\"room5\"),cv.get(\"member2\"),start))]);pm.test(\"Una 201 y una 409\",()=>pm.expect(pair.map(r=>r.code).sort()).to.eql([201,409]));pm.test(\"Conflicto RN-01\",()=>pm.expect(pair.find(r=>r.code===409).json().codigo).to.eql(\"RN-01\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/actuator/health"
+      },
+      "response": []
+    },
+    {
+      "name": "14 · Filtrar suspendidos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const base=pm.collectionVariables.get(\"baseUrl\");",
+              "const cv=pm.collectionVariables;",
+              "async function send(method,path,body,token=cv.get(\"adminToken\")){",
+              " const headers=[{key:\"Content-Type\",value:\"application/json\"}];",
+              " if(token)headers.push({key:\"Authorization\",value:\"Bearer \"+token});",
+              " const req={url:base+path,method,header:headers};",
+              " if(body!==undefined)req.body={mode:\"raw\",raw:JSON.stringify(body)};",
+              " return await pm.sendRequest(req);",
+              "}",
+              "async function ok(method,path,body,token){const r=await send(method,path,body,token);if(r.code>=300)throw Error(path+\" \"+r.code+\" \"+r.text());return r.json();}",
+              "function local(d){const pad=n=>String(n).padStart(2,\"0\");return d.getFullYear()+\"-\"+pad(d.getMonth()+1)+\"-\"+pad(d.getDate())+\"T\"+pad(d.getHours())+\":\"+pad(d.getMinutes())+\":00\";}",
+              "function future(hours){const d=new Date(Date.now()+hours*3600000);d.setSeconds(0,0);if(d.getHours()===23&&d.getMinutes()>25)d.setHours(24,0,0,0);return d;}",
+              "function reservation(room,member,start,minutes=60,services=[]){return {roomId:Number(room),memberId:Number(member),startTime:typeof start===\"string\"?start:local(start),endTime:local(new Date(new Date(start).getTime()+minutes*60000)),attendees:1,services};}",
+              "function storeBody(v){cv.set(\"body\",JSON.stringify(v));}",
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const list=pm.response.json();pm.expect(list.length).to.be.greaterThan(0);pm.expect(list.every(m=>m.status===\"SUSPENDED\")).to.eql(true);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/miembros?estado=SUSPENDED"
+      },
+      "response": []
+    }
+  ]
+}
