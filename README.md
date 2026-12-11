@@ -1,0 +1,88 @@
+# CoWorkHub
+
+Aplicación web académica individual para gestionar sedes de coworking, salas, miembros, planes y reservas.
+
+## Tecnologías
+
+Java 21, Spring Boot 4.1.0, Maven, MySQL 8, JPA/Hibernate, Spring Security, JWT, Springdoc OpenAPI, HTML, CSS y JavaScript puro.
+
+## Requisitos previos
+
+- JDK 21 y Maven 3.9.x.
+- MySQL 8 instalado o Docker.
+- Puerto 8080 libre.
+- Conexión a Maven Central la primera vez para descargar las dependencias.
+
+## Preparar MySQL
+
+Opción A: ejecutar como administrador de MySQL únicamente en una instancia de desarrollo:
+
+    CREATE DATABASE IF NOT EXISTS coworkhub CHARACTER SET utf8mb4;
+    CREATE USER IF NOT EXISTS 'coworkhub'@'localhost' IDENTIFIED BY 'coworkhub';
+    GRANT ALL PRIVILEGES ON coworkhub.* TO 'coworkhub'@'localhost';
+
+Opción B: Docker (una sola línea en Windows):
+
+    docker run -d --name coworkhub-mysql -e MYSQL_DATABASE=coworkhub -e MYSQL_USER=coworkhub -e MYSQL_PASSWORD=coworkhub -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -v coworkhub-datos:/var/lib/mysql mysql:8.4
+
+Comprobar que la base esté disponible antes de iniciar.
+
+## Configuración
+
+| Variable | Valor por defecto |
+|---|---|
+| DB_URL | jdbc:mysql://localhost:3306/coworkhub |
+| DB_USERNAME | coworkhub |
+| DB_PASSWORD | coworkhub |
+| DB_DDL_AUTO | create |
+| JWT_SECRET | Si no se define, clave aleatoria efímera para desarrollo. Configurar una clave de al menos 32 bytes para conservar tokens entre reinicios. |
+
+**Advertencia:** ddl-auto=create borra y recrea las tablas al iniciar. Emplear una base de pruebas dedicada. Hibernate ejecuta import.sql. migration.sql es una copia alternativa entregada por la discrepancia del enunciado; no ejecutar los dos scripts juntos.
+
+## Ejecutar
+
+Desde la carpeta del proyecto, utilizando un terminal con Java 21 y Maven:
+
+    mvn spring-boot:run
+
+- Frontend: http://localhost:8080/
+- Swagger: http://localhost:8080/doc/swagger-ui.html
+- OpenAPI: http://localhost:8080/v3/api-docs
+- Salud: http://localhost:8080/actuator/health
+
+El frontend es estático y se sirve desde el mismo backend; no requiere Node ni servidor separado.
+
+## Usuarios de prueba
+
+| Usuario | Contraseña de demostración | Rol |
+|---|---|---|
+| admin | password | ADMIN |
+| recepcion | password | RECEPTIONIST |
+| ana | password | MEMBER |
+| luis | password | MEMBER |
+
+Solo usar estas credenciales con los datos de desarrollo. ADMIN escribe catálogos; ADMIN y RECEPTIONIST gestionan miembros y reservas; MEMBER consulta catálogos y disponibilidad y opera sus propias reservas.
+
+## Pruebas
+
+    mvn test
+
+Importar docs/CoWorkHub.postman_collection.json y ejecutar los 14 escenarios en orden sobre una base de pruebas. El primer escenario prepara recursos únicos; el caso 13 lanza dos solicitudes simultáneas.
+
+Una vez arrancado el servicio, exportar la especificación real:
+
+    curl.exe http://localhost:8080/v3/api-docs -o docs/openapi.json
+
+La versión actual de openapi.json es un borrador basado en la guía y los controladores; no es todavía una exportación del servicio ejecutándose.
+
+## Documentación
+
+- docs/analisis-diseno.md: casos de uso, DER, reglas y decisiones.
+- docs/trazabilidad.md: rúbrica.
+- docs/aceptacion.md: lista de escenarios.
+- docs/sustentacion.md: conceptos para estudiar.
+- docs/verificacion.md: resultados comprobados y pendientes.
+
+## Estado de verificación
+
+Código fuente implementado, pero no se ha validado el funcionamiento de la aplicación completa. La compilación Maven está bloqueada antes de resolver dependencias por la conexión restringida a Maven Central. Se verificó la sintaxis de Java y JavaScript, los datos iniciales y las reglas Java aisladas. No se han generado evidencias de funcionamiento ficticias.
