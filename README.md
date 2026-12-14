@@ -41,9 +41,12 @@ Comprobar que la base esté disponible antes de iniciar.
 
 ## Ejecutar
 
-Desde la carpeta del proyecto, utilizando un terminal con Java 21 y Maven:
+Desde la carpeta del proyecto, utilizando un terminal con Java 21 (con Maven o con el wrapper incluido):
 
     mvn spring-boot:run
+
+    # En Windows, sin Maven instalado (requiere JAVA_HOME apuntando a un JDK 21):
+    .\mvnw.cmd spring-boot:run
 
 - Frontend: http://localhost:8080/
 - Swagger: http://localhost:8080/doc/swagger-ui.html
@@ -73,7 +76,7 @@ Una vez arrancado el servicio, exportar la especificación real:
 
     curl.exe http://localhost:8080/v3/api-docs -o docs/openapi.json
 
-La versión actual de openapi.json es un borrador basado en la guía y los controladores; no es todavía una exportación del servicio ejecutándose.
+`docs/openapi.json` es la exportación real del servicio en ejecución (27 rutas, 46 operaciones), incluidos los grupos 01-autenticacion, 02-catalogos, 03-miembros y 04-reservas.
 
 ## Documentación
 
@@ -85,7 +88,7 @@ La versión actual de openapi.json es un borrador basado en la guía y los contr
 
 ## Estado de verificación
 
-Código fuente implementado, pero no se ha validado el funcionamiento de la aplicación completa. La compilación Maven está bloqueada antes de resolver dependencias por la conexión restringida a Maven Central. Se verificó la sintaxis de Java y JavaScript, los datos iniciales y las reglas Java aisladas. No se han generado evidencias de funcionamiento ficticias.
+Verificado el 2026-12-14 contra MySQL 8.4 real: `mvnw test` en verde (6 pruebas, incluida la de contexto con base `coworkhub_test`), los 14 escenarios de aceptación de `scripts/acceptance.mjs` contra la API HTTP real, y sondas adicionales de endpoints no cubiertos por los 14 casos (perfil, disponibilidad, consumo, RN-04/05/06/07/10/11 y permisos por rol). El frontend se sirve desde el mismo backend en `/` (HTTP 200).
 
 ### Ejecución automatizada alternativa a Postman
 

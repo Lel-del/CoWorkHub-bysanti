@@ -16,4 +16,4 @@
 | 13 | Dos solicitudes simultáneas misma sala y horario | Una 201 y otra 409 |
 | 14 | Listar miembros SUSPENDED | 200, solo suspendidos |
 
-Estado: especificados, todavía no ejecutados.
+Estado: **14/14 ejecutados y aprobados** el 2026-12-14 contra la API HTTP real (`scripts/acceptance.mjs` sobre MySQL 8.4). Ver `verificacion.md`.

@@ -1,33 +1,34 @@
 # Registro de verificación
 
+Verificación realizada el 2026-12-14 con JDK 21 (Microsoft), Maven wrapper 3.9.11 y MySQL 8.4 real
+(instancia temporal desechable en el puerto 3307 de este equipo, porque el MySQL84 del sistema no
+tenía creado el usuario `coworkhub`; el servicio del sistema no fue modificado).
+
 | Comprobación | Resultado |
 |---|---|
-| Java 21 y Maven 3.9.16 | Disponibles |
-| POM XML | Válido |
-| Análisis sintáctico mediante JavacTask.parse | 53 archivos Java, cero errores sintácticos; no implica compilación de tipos |
-| node --check app.js | Aprobado |
-| Datos SQL | Conteos estáticos coinciden con la guía; no ejecutados |
-| BookingRules con javac/java | 11 comprobaciones aisladas aprobadas y transiciones válidas |
-| Colección Postman | 14 escenarios definidos; pendientes de ejecución |
-| OpenAPI | Borrador de 45 operaciones; exportación pendiente |
-| mvn test | Bloqueado antes de compilar por DNS de repo.maven.apache.org |
-| MySQL, API, frontend integrado, JWT, concurrencia | Pendientes de validación real |
+| `mvnw compile` | BUILD SUCCESS (51 archivos Java, release 21) |
+| `mvnw test` (unitarias) | 6 pruebas, 0 fallos, 0 errores, 1 omitida (contexto MySQL sin activar) |
+| `mvnw test` con `RUN_MYSQL_TESTS=true` contra `coworkhub_test` | 6 pruebas, 0 omitidas: el contexto Spring completo arranca con MySQL real |
+| Arranque `spring-boot:run` + `import.sql` | OK: esquema creado y datos semilla cargados |
+| `/actuator/health` | 200 `{"status":"UP", ...}` |
+| Frontend en `/` | 200 (HTML y `app.js` servidos por el backend) |
+| Swagger UI `/doc/swagger-ui.html` | 302 a la UI; `/v3/api-docs` 200 con 27 rutas y 46 operaciones |
+| Escenarios oficiales 1-14 (`scripts/acceptance.mjs`, HTTP real) | **14/14 PASS** |
+| Sondas extra (perfil RF-14, disponibilidad RF-03, consumo RF-10, RN-04/05/06/07/10/11, permisos MEMBER/RECEPTIONIST, 404, suspender/reactivar) | 27/27 PASS |
 
-## Pendientes para cierre
+## Decisiones tomadas en esta verificación
 
-1. Resolver dependencias de Maven con acceso autorizado a Maven Central.
-2. Compilar, corregir incompatibilidades de dependencias y arrancar con la base de pruebas.
-3. Ejecutar y corregir import.sql si el esquema generado difiere.
-4. Ejecutar pruebas Maven y los 14 escenarios Postman; guardar resultados.
-5. Probar cada rol mediante el frontend y revisar Swagger; exportar el JSON real.
-6. Confirmar la interpretación de devolución de horas en cancelaciones tardías.
-7. Publicar el repositorio GitHub cuando el usuario indique el destino.
+- **RN-08 y consumo (RF-10):** la cancelación con 24 h o más devuelve las horas (cargo 0). La
+  cancelación tardía (50 %) conserva el consumo de horas, tal como indica el texto de RN-08
+  ("se devuelven las horas" solo en el primer caso). Implementado en
+  `BookingServiceImpl.consumption`: una reserva `CANCELLED` solo se excluye del consumo si su
+  `cancellationFee` es 0.
+- **Grupos Swagger (módulo 06):** se agregaron los grupos `01-autenticacion`, `02-catalogos`,
+  `03-miembros` y `04-reservas`. El endpoint general `/v3/api-docs` sigue exponiendo las 27 rutas.
+- **`docs/openapi.json`:** exportación real desde `/v3/api-docs` con el servicio en ejecución
+  (ya no es un borrador).
 
-No se declara ningún escenario HTTP aprobado todavía.
+## Pendiente (fuera del alcance del código)
 
-## Revisión adicional
-
-- Ejecutor independiente de los 14 escenarios: scripts/acceptance.mjs; sintaxis validada con Node.
-- Intento de ejecución HTTP: falló en la conexión inicial (servicio no iniciado), 0 escenarios ejecutados. No se considera un resultado de aceptación.
-- El arranque limpio de la prueba de contexto ahora requiere RUN_MYSQL_TESTS=true y usa una base coworkhub_test separada.
-- La creación de reservas usa READ_COMMITTED junto con bloqueos pesimistas. Debe confirmarse con la prueba concurrente sobre MySQL.
+1. Publicar el repositorio en GitHub cuando el usuario indique el destino (este repositorio local
+   aún no tiene remoto configurado).

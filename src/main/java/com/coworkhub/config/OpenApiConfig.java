@@ -8,6 +8,7 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.responses.ApiResponse;
 import io.swagger.v3.oas.models.media.*;
 import org.springdoc.core.customizers.OpenApiCustomizer;
+import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import java.util.List;
@@ -23,6 +24,13 @@ public class OpenApiConfig {
                 .type(SecurityScheme.Type.HTTP).scheme("bearer").bearerFormat("JWT")))
             .addSecurityItem(new SecurityRequirement().addList("Bearer"));
     }
+
+    @Bean GroupedOpenApi grupoAuth() { return GroupedOpenApi.builder().group("01-autenticacion").pathsToMatch("/auth/**").build(); }
+    @Bean GroupedOpenApi grupoCatalogos() { return GroupedOpenApi.builder().group("02-catalogos")
+        .pathsToMatch("/api/sedes/**","/api/salas/**","/api/equipamientos/**","/api/servicios-adicionales/**","/api/planes/**").build(); }
+    @Bean GroupedOpenApi grupoMiembros() { return GroupedOpenApi.builder().group("03-miembros").pathsToMatch("/api/miembros/**").build(); }
+    @Bean GroupedOpenApi grupoReservas() { return GroupedOpenApi.builder().group("04-reservas")
+        .pathsToMatch("/api/reservas/**","/api/disponibilidad/**").build(); }
 
     @Bean
     OpenApiCustomizer commonResponses() {

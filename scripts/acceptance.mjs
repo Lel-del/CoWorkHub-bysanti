@@ -33,7 +33,11 @@ const addMinutes = (date, minutes) => new Date(date.getTime() + minutes * 60000)
 function relative(minutes) {
     const date = addMinutes(new Date(), minutes);
     date.setSeconds(0, 0);
-    if (date.getHours() === 23 && date.getMinutes() >= 30) date.setHours(24, 0, 0, 0);
+    // Si el intervalo cruza medianoche (RN-02: mismo dia), mover al dia siguiente a las 09:00.
+    if (addMinutes(date, 30).getDate() !== date.getDate()) {
+        date.setDate(date.getDate() + 1);
+        date.setHours(9, 0, 0, 0);
+    }
     return date;
 }
 function payload(roomId, memberId, start, duration = 60, services = []) {

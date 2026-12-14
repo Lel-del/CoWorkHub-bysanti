@@ -91,7 +91,8 @@ public class BookingServiceImpl implements BookingService {
     @Override public Consumption consumption(Long memberId,YearMonth month) {
         var m=member(memberId);
         var used=bookings.findByMemberIdAndStartTimeGreaterThanEqualAndStartTimeLessThan(memberId,month.atDay(1).atStartOfDay(),month.plusMonths(1).atDay(1).atStartOfDay())
-            .stream().filter(b->b.getStatus()!=BookingStatus.CANCELLED).map(b->BookingRules.hours(b.getStartTime(),b.getEndTime())).reduce(BigDecimal.ZERO,BigDecimal::add);
+            // RN-08: solo la cancelacion con 24 h o mas devuelve las horas (fee = 0); la tardia conserva el consumo.
+            .stream().filter(b->b.getStatus()!=BookingStatus.CANCELLED || b.getCancellationFee().compareTo(BigDecimal.ZERO)>0).map(b->BookingRules.hours(b.getStartTime(),b.getEndTime())).reduce(BigDecimal.ZERO,BigDecimal::add);
         var included=m.getPlan().getIncludedHoursPerMonth();
         return new Consumption(month,included,used,included.subtract(used).max(BigDecimal.ZERO),used.subtract(included).max(BigDecimal.ZERO));
     }
